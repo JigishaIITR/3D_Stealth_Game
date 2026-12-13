@@ -41,6 +41,14 @@ public class PlayerController : MonoBehaviour
     public bool CanMove { get; set; } = true;
     public bool IsHidden { get; private set; }
 
+    [Header("Bump noise and volume")]
+    public float walkBumpNoise = 2.5f;
+        public float crouchBumpNoise = 1.5f;
+        public float sprintBumpNoise = 3.2f;
+        public float walkBumpVolume = 0.6f;
+        public float crouchBumpVolume = 0.3f;
+        public float sprintBumpVolume = 1f;
+
     CharacterController cc;
     float verticalVelocity;
     float stepAccumulator;
@@ -130,11 +138,27 @@ public class PlayerController : MonoBehaviour
     // Walls are invisible to a blind player, so we make them audible.
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        float bumpNoise, bumpVolume;
         if (hit.normal.y > 0.5f) return;                  // that's the floor, ignore
         if (Time.time - lastBumpTime < 0.7f) return;      // don't spam
         lastBumpTime = Time.time;
-        if (wallBumpClip != null && footstepSource != null) footstepSource.PlayOneShot(wallBumpClip);
-        NoiseSystem.Emit(transform.position, 3f);
+        switch(CurrentStance)
+        {
+            case Stance.Crouch:
+                bumpNoise = crouchBumpNoise;
+                bumpVolume = crouchBumpVolume;
+                break;
+            case Stance.Sprint:
+                bumpNoise = sprintBumpNoise;
+                bumpVolume = sprintBumpVolume;
+                break;
+            default:
+                bumpNoise = walkBumpNoise;
+                bumpVolume=walkBumpVolume;
+            break;
+        }    
+        if (wallBumpClip != null && footstepSource != null) footstepSource.PlayOneShot(wallBumpClip, bumpVolume);
+        NoiseSystem.Emit(transform.position, bumpNoise);
     }
 
     public void Teleport(Vector3 position, Quaternion rotation)
