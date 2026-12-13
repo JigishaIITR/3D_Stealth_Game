@@ -3408,8 +3408,11 @@ MonoBehaviour:
   sprintStride: 2
   footstepSource: {fileID: 904876653}
   footstepClips:
-  - {fileID: 8300000, guid: 0395724c8df0c1c4db66c97b222db17b, type: 3}
-  wallBumpClip: {fileID: 8300000, guid: 0cc3efa0faf748a429f95cd7a82d6340, type: 3}
+  - {fileID: 8300000, guid: bfda4126b1b72aa45bae7e0a679c5aaf, type: 3}
+  - {fileID: 8300000, guid: 95dd09905f5774544b525c9b574569be, type: 3}
+  - {fileID: 8300000, guid: d4a734d9658170848a9fa0c76cfd034f, type: 3}
+  - {fileID: 8300000, guid: 778cdad73ebb49d4f8c2e6a2eb13b346, type: 3}
+  wallBumpClip: {fileID: 8300000, guid: de7dc02ec8238fd478c6af7068243401, type: 3}
   hiddenMuffle: {fileID: 1876479171}
   walkBumpNoise: 2.5
   crouchBumpNoise: 1.5
