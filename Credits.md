@@ -1,10 +1,5 @@
-\# Credits
+# Credits
 
-
-
-\## Audio
-
-\- `beep.ogg` (originally `select\_006.ogg`): "Interface Sounds" by Kenney (kenney.nl), CC0 licence
-
-\- `Footsteps/step\_01–04.ogg` and `wall\_bump\_trimmed.ogg`: cut and normalized from the mentor's `player\_footsteps\_01.wav` and `wall\_bump.wav` (starter project)
-
+## Audio
+- `beep.ogg` (originally `select_006.ogg`): "Interface Sounds" by Kenney (kenney.nl), CC0 licence
+- `Footsteps/Step_01–04.ogg` and `wall_bump_trimmed_new.ogg`: cut and normalized from the mentor's `player_footsteps_01.wav` and `wall_bump.wav` (starter project)
