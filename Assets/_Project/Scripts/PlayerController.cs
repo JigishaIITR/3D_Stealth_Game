@@ -109,10 +109,12 @@ public class PlayerController : MonoBehaviour
         cc.Move((horizontal + Vector3.up * verticalVelocity) * Time.deltaTime);
 
         // footsteps are triggered by DISTANCE walked, so faster = more frequent steps
+        // Play footsteps only when the player is actually moving on the ground.
+    // footsteps are triggered by DISTANCE walked, so faster = more frequent steps
         if (horizontal.sqrMagnitude > 0.01f && cc.isGrounded)
         {
-            stepAccumulator += horizontal.magnitude * Time.deltaTime;
-            if (stepAccumulator >= stride) Step();
+        stepAccumulator += horizontal.magnitude * Time.deltaTime;
+        if (stepAccumulator >= stride) Step();
         }
     }
 
