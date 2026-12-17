@@ -4316,10 +4316,10 @@ MonoBehaviour:
   suspicionSource: {fileID: 1870587437}
   voiceSource: {fileID: 1814076676}
   footstepClips:
-  - {fileID: 8300000, guid: 31e512f1114218b4bb5e927a41b4036b, type: 3}
-  - {fileID: 8300000, guid: 85c08b4c04a06084289a016bf75233e3, type: 3}
-  - {fileID: 8300000, guid: 9a3430ec1c47d784fa3512291f0aef45, type: 3}
-  - {fileID: 8300000, guid: 2b5bff98ee385f041b1476d822bd5d33, type: 3}
+  - {fileID: 8300000, guid: 4c381735c4057cb41803d6df351f491d, type: 3}
+  - {fileID: 8300000, guid: 65a803a2ab4098849a1bdab4b32a2c2a, type: 3}
+  - {fileID: 8300000, guid: 9cb44ff37c9349944a8f6279e79eebe8, type: 3}
+  - {fileID: 8300000, guid: 1410dcd233e46f94aaea9d51e37a443a, type: 3}
   curiousClip: {fileID: 0}
   spottedClip: {fileID: 0}
   lostPlayerClip: {fileID: 0}
@@ -4781,7 +4781,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: c2078682a7bbea247b3c70bdaa66e8a0, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
