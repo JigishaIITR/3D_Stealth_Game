@@ -3259,7 +3259,7 @@ Transform:
   m_GameObject: {fileID: 1251094263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14, y: 0, z: 11}
+  m_LocalPosition: {x: -4.5, y: 0, z: 24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3286,10 +3286,10 @@ MonoBehaviour:
   exitPoint: {fileID: 665272032}
   beaconSource: {fileID: 2090422831}
   sfxSource: {fileID: 1555292853}
-  arriveChime: {fileID: 0}
-  enterClip: {fileID: 0}
-  exitClip: {fileID: 0}
-  blockedClip: {fileID: 0}
+  arriveChime: {fileID: 8300000, guid: 00026154f991180448db2571c78d2b69, type: 3}
+  enterClip: {fileID: 8300000, guid: e3ac9fa1cf7b5834faf88460268593bd, type: 3}
+  exitClip: {fileID: 8300000, guid: e3ac9fa1cf7b5834faf88460268593bd, type: 3}
+  blockedClip: {fileID: 8300000, guid: 9f93d4a2ecbe88b49bb1a7a64613c9f0, type: 3}
   promptVoiceClip: {fileID: 8300000, guid: 49f8ce1a1f7ea324fac5ea6cc9005e34, type: 3}
 --- !u!65 &1251094266
 BoxCollider:
@@ -5427,7 +5427,7 @@ AudioLowPassFilter:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.035925422
+      value: 0.017735334
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -6219,7 +6219,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 30b8836bdb0646c47b58d28fb3df91f6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
