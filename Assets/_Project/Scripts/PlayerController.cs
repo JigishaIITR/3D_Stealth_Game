@@ -65,6 +65,11 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (IsHidden)
+        {
+            Turn();
+            return;
+        }
         if (!CanMove) return;
         Turn();
         Move();
