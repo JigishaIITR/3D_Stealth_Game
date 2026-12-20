@@ -81,6 +81,10 @@ public class HidingSpot : MonoBehaviour
         player.Teleport(hidePoint.position, hidePoint.rotation);
         player.SetHidden(true);
         if (sfxSource && enterClip) sfxSource.PlayOneShot(enterClip);
+        if(occupied=true)
+        {
+            beaconSource.Stop();
+        }
     }
 
     void Unhide()
@@ -89,5 +93,9 @@ public class HidingSpot : MonoBehaviour
         player.Teleport(exitPoint.position, exitPoint.rotation);
         player.SetHidden(false);
         if (sfxSource && exitClip) sfxSource.PlayOneShot(exitClip);
+        if(occupied=false)
+        {
+            beaconSource.Play();
+        }
     }
 }
