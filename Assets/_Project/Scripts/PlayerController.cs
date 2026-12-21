@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Android;
+using UnityEngine.ProBuilder.MeshOperations;
 
 /// <summary>
 /// Keyboard-first movement (blind players can't aim a mouse reliably).
@@ -43,17 +45,17 @@ public class PlayerController : MonoBehaviour
 
     [Header("Bump noise and volume")]
     public float walkBumpNoise = 2.5f;
-        public float crouchBumpNoise = 1.5f;
-        public float sprintBumpNoise = 3.2f;
-        public float walkBumpVolume = 0.6f;
-        public float crouchBumpVolume = 0.3f;
-        public float sprintBumpVolume = 1f;
+    public float crouchBumpNoise = 1.5f;
+    public float sprintBumpNoise = 3.2f;
+    public float walkBumpVolume = 0.6f;
+    public float crouchBumpVolume = 0.3f;
+    public float sprintBumpVolume = 1f;
 
     CharacterController cc;
     float verticalVelocity;
     float stepAccumulator;
     float lastBumpTime;
-
+    float muffleDelay;
     void Awake() { cc = GetComponent<CharacterController>(); }
 
     void Start()
@@ -67,6 +69,11 @@ public class PlayerController : MonoBehaviour
     {
         if (IsHidden)
         {
+            if (muffleDelay > 0f)
+            {
+                muffleDelay -= Time.deltaTime;
+                if (muffleDelay<= 0f && hiddenMuffle) hiddenMuffle.enabled = true;
+            }
             Turn();
             return;
         }
@@ -100,7 +107,7 @@ public class PlayerController : MonoBehaviour
         {
             case Stance.Crouch: speed = crouchSpeed; stride = crouchStride; break;
             case Stance.Sprint: speed = sprintSpeed; stride = sprintStride; break;
-            default:            speed = walkSpeed;   stride = walkStride;   break;
+            default: speed = walkSpeed; stride = walkStride; break;
         }
 
         Vector3 wish = transform.forward * forward + transform.right * strafe;
@@ -115,11 +122,11 @@ public class PlayerController : MonoBehaviour
 
         // footsteps are triggered by DISTANCE walked, so faster = more frequent steps
         // Play footsteps only when the player is actually moving on the ground.
-    // footsteps are triggered by DISTANCE walked, so faster = more frequent steps
+        // footsteps are triggered by DISTANCE walked, so faster = more frequent steps
         if (horizontal.sqrMagnitude > 0.01f && cc.isGrounded)
         {
-        stepAccumulator += horizontal.magnitude * Time.deltaTime;
-        if (stepAccumulator >= stride) Step();
+            stepAccumulator += horizontal.magnitude * Time.deltaTime;
+            if (stepAccumulator >= stride) Step();
         }
     }
 
@@ -130,8 +137,8 @@ public class PlayerController : MonoBehaviour
         switch (CurrentStance)
         {
             case Stance.Crouch: noise = crouchNoise; volume = 0.25f; break;
-            case Stance.Sprint: noise = sprintNoise; volume = 1.0f;  break;
-            default:            noise = walkNoise;   volume = 0.55f; break;
+            case Stance.Sprint: noise = sprintNoise; volume = 1.0f; break;
+            default: noise = walkNoise; volume = 0.55f; break;
         }
 
         if (footstepSource != null && footstepClips.Length > 0)
@@ -149,7 +156,7 @@ public class PlayerController : MonoBehaviour
         if (hit.normal.y > 0.5f) return;                  // that's the floor, ignore
         if (Time.time - lastBumpTime < 0.7f) return;      // don't spam
         lastBumpTime = Time.time;
-        switch(CurrentStance)
+        switch (CurrentStance)
         {
             case Stance.Crouch:
                 bumpNoise = crouchBumpNoise;
@@ -161,9 +168,9 @@ public class PlayerController : MonoBehaviour
                 break;
             default:
                 bumpNoise = walkBumpNoise;
-                bumpVolume=walkBumpVolume;
-            break;
-        }    
+                bumpVolume = walkBumpVolume;
+                break;
+        }
         if (wallBumpClip != null && footstepSource != null) footstepSource.PlayOneShot(wallBumpClip, bumpVolume);
         NoiseSystem.Emit(transform.position, bumpNoise);
     }
@@ -174,11 +181,19 @@ public class PlayerController : MonoBehaviour
         transform.SetPositionAndRotation(position, rotation);
         cc.enabled = true;
     }
-
-    public void SetHidden(bool hidden)
+    public void SetHidden(bool hidden, float delay = 0f)
     {
         IsHidden = hidden;
         CanMove = !hidden;
-        if (hiddenMuffle) hiddenMuffle.enabled = hidden;   // world sounds go "muffled" while hiding
+
+        if (hidden)
+        {
+            muffleDelay = delay;   // remember how long to wait
+            if (delay <= 0f && hiddenMuffle) hiddenMuffle.enabled = true;   // no door sound then muffle right away
+        }
+        else
+        {
+            if (hiddenMuffle) hiddenMuffle.enabled = false;   // coming out then switch muffle off at once
+        }
     }
 }

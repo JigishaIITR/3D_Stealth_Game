@@ -79,7 +79,7 @@ public class HidingSpot : MonoBehaviour
         }
         occupied = true;
         player.Teleport(hidePoint.position, hidePoint.rotation);
-        player.SetHidden(true);
+        player.SetHidden(true, enterClip ? enterClip.length : 0f);
         if (sfxSource && enterClip) sfxSource.PlayOneShot(enterClip);
         if (beaconSource) beaconSource.Stop();
     }
