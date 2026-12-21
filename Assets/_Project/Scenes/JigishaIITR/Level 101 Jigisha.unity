@@ -149,8 +149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 782b02854d10b8544bad0d3ed90c516c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitZone
-  beaconSource: {fileID: 0}
-  needObjectVoiceClip: {fileID: 0}
+  beaconSource: {fileID: 1927681705}
+  needObjectVoiceClip: {fileID: 8300000, guid: 442a8efb25a564b418c2c023cb93e168, type: 3}
 --- !u!65 &42883590
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -898,7 +898,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 1b33e4a72704fab44b25fa8b35358397, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -3652,10 +3652,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97149b75158f15941b9332d2645b5134, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveItem
-  beaconSource: {fileID: 0}
-  arriveChime: {fileID: 0}
+  beaconSource: {fileID: 368680770}
+  arriveChime: {fileID: 8300000, guid: 00026154f991180448db2571c78d2b69, type: 3}
   pickupClip: {fileID: 0}
-  pickupVoiceClip: {fileID: 0}
+  pickupVoiceClip: {fileID: 8300000, guid: 754bc38ae19b26540951316fed8e555b, type: 3}
   enableOnPickup:
   - {fileID: 1927681703}
 --- !u!65 &1307996277
@@ -4160,12 +4160,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sfxSource: {fileID: 1549352173}
-  introClip: {fileID: 0}
+  introClip: {fileID: 8300000, guid: 95a6f9dd5912f4843a611cdef6147796, type: 3}
   alarmClip: {fileID: 0}
   caughtClip: {fileID: 0}
-  caughtVoiceClip: {fileID: 0}
-  winClip: {fileID: 0}
-  winVoiceClip: {fileID: 0}
+  caughtVoiceClip: {fileID: 8300000, guid: 254bf221563d0fb4490c29af7268d43d, type: 3}
+  winClip: {fileID: 8300000, guid: 0816413343b377146ab2a2a6bbec654f, type: 3}
+  winVoiceClip: {fileID: 8300000, guid: 81e67c003e88782459df9919ba51e077, type: 3}
 --- !u!4 &1549352175
 Transform:
   m_ObjectHideFlags: 0
@@ -6073,7 +6073,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 94d0de4d6463c664da68f296bebc314f, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
