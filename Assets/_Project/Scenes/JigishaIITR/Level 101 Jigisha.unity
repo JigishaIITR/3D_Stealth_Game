@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 782b02854d10b8544bad0d3ed90c516c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitZone
-  beaconSource: {fileID: 1927681705}
+  beaconSource: {fileID: 0}
   needObjectVoiceClip: {fileID: 8300000, guid: 442a8efb25a564b418c2c023cb93e168, type: 3}
 --- !u!65 &42883590
 BoxCollider:
@@ -6040,13 +6040,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1927681704}
   - component: {fileID: 1927681705}
+  - component: {fileID: 1927681706}
   m_Layer: 0
   m_Name: Beacon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1927681704
 Transform:
   m_ObjectHideFlags: 0
@@ -6073,18 +6074,18 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 94d0de4d6463c664da68f296bebc314f, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
   MinDistance: 4.4957848
-  MaxDistance: 236.80469
+  MaxDistance: 40
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -6119,7 +6120,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -6159,6 +6160,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1927681706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927681703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 828e37e2b3b7f2c409c0c9ef884e91be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClapBeacon
+  clapClip: {fileID: 8300000, guid: ff38d153bb577e341a3bd62b2cf3d6b7, type: 3}
+  farInterval: 1.2
+  nearInterval: 0.25
+  maxDistance: 30
 --- !u!1 &1939925328
 GameObject:
   m_ObjectHideFlags: 0
