@@ -6494,7 +6494,7 @@ MonoBehaviour:
   sfxSource: {fileID: 1549352173}
   introClip: {fileID: 0}
   alarmClip: {fileID: 8300000, guid: ec3156c9e1e3ddf4e90bca5ea47342b7, type: 3}
-  caughtClip: {fileID: 0}
+  caughtClip: {fileID: 8300000, guid: 4823aeab0a94e474c9945d1d3f0e2caf, type: 3}
   caughtVoiceClip: {fileID: 8300000, guid: 254bf221563d0fb4490c29af7268d43d, type: 3}
   winClip: {fileID: 8300000, guid: 0816413343b377146ab2a2a6bbec654f, type: 3}
   winVoiceClip: {fileID: 8300000, guid: 81e67c003e88782459df9919ba51e077, type: 3}
