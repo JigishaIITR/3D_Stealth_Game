@@ -26,5 +26,4 @@
 - Objective
     - `Objective_beacon.ogg` (originally `freesound_community-musicbox-loop-54169.mp3`): "Music box" by freesound_community from pixabay.com/sound-effects, Pixabay Content License
 - Guard model and animations (Guard.fbx, GuardController): from mentor's starter project.
-
-
+- SecurityCamera , camera/alarm sounds : from the mentor's week3 branch.
