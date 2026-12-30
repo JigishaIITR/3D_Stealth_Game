@@ -284,6 +284,7 @@ public class GuardAI : MonoBehaviour
             GoTo(lastKnownPos);
         }
 
+        // measure the FLAT distance: the guard's pivot is at his feet, the player's is at the capsule centre
         Vector3 flat = player.transform.position - transform.position;
         flat.y = 0f;
         float dist = flat.magnitude;
